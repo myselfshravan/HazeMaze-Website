@@ -3,6 +3,8 @@
 
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="HazeMaze: drag the slider to compare hazy photos with their dehazed output.">
 	<title>HazeMaze - Image Comparison</title>
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
 	<link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css'>
@@ -10,6 +12,10 @@
 </head>
 
 <body>
+	<header class="inner">
+		<h1>HazeMaze</h1>
+		<h3>Drag the divider to wipe the haze away: hazy input on the left, dehazed output on the right.</h3>
+	</header>
 	<div class="container">
 		<script>
 			const imagePairs = [
@@ -53,6 +59,7 @@
 
 				const outputImage = document.createElement("img");
 				outputImage.src = pair.outputSrc;
+				outputImage.alt = `${pair.name}: dehazed output`;
 
 				const resizeDiv = document.createElement("div");
 				resizeDiv.className = "resize";
@@ -63,6 +70,7 @@
 
 				const inputImage = document.createElement("img");
 				inputImage.src = pair.inputSrc;
+				inputImage.alt = `${pair.name}: hazy input`;
 
 				const divider = document.createElement("div");
 				divider.className = "divider";
